@@ -1,0 +1,19 @@
+Name: linux-syscall-support
+Short Name: lss
+URL: This is the canonical public repository
+Version: N/A
+Revision: DEPS
+Update Mechanism: Autoroll
+License: BSD-3-Clause
+License File: LICENSE
+Security Critical: yes
+Shipped: yes
+License Android Compatible: yes
+
+Description:
+Linux Syscall Support (LSS) provides a header file (`linux_syscall_support.h`)
+that can be included directly when projects need to make direct Linux system
+calls instead of calling implementations in the system runtime library.
+
+Local Modifications:
+None
