@@ -1050,6 +1050,12 @@ struct kernel_statx {
 #ifndef __NR_fstat64
 #define __NR_fstat64            197
 #endif
+#ifndef __NR_geteuid32
+#define __NR_geteuid32          201
+#endif
+#ifndef __NR_getegid32
+#define __NR_getegid32          202
+#endif
 #ifndef __NR_setresuid32
 #define __NR_setresuid32        208
 #define __NR_getresuid32        209
@@ -1171,6 +1177,12 @@ struct kernel_statx {
 #endif
 #ifndef __NR_fstat64
 #define __NR_fstat64            (__NR_SYSCALL_BASE + 197)
+#endif
+#ifndef __NR_geteuid32
+#define __NR_geteuid32          (__NR_SYSCALL_BASE + 201)
+#endif
+#ifndef __NR_getegid32
+#define __NR_getegid32          (__NR_SYSCALL_BASE + 202)
 #endif
 #ifndef __NR_setresuid32
 #define __NR_setresuid32        (__NR_SYSCALL_BASE + 208)
@@ -1982,6 +1994,12 @@ struct kernel_statx {
 # endif
 # ifndef __NR_mmap2
 # define __NR_mmap2              192
+# endif
+# ifndef __NR_geteuid32
+# define __NR_geteuid32          201
+# endif
+# ifndef __NR_getegid32
+# define __NR_getegid32          202
 # endif
 # ifndef __NR_setresuid32
 # define __NR_setresuid32        208
@@ -4144,8 +4162,24 @@ struct kernel_statx {
                        struct kernel_dirent*, d, int,    c)
   LSS_INLINE _syscall3(int,     getdents64,      int,         f,
                       struct kernel_dirent64*, d, int,    c)
-  LSS_INLINE _syscall0(gid_t,   getegid)
-  LSS_INLINE _syscall0(uid_t,   geteuid)
+  #if defined(__NR_getegid32)
+    #define __NR__getegid32 __NR_getegid32
+    LSS_INLINE _syscall0(gid_t,   _getegid32)
+    LSS_INLINE gid_t LSS_NAME(getegid)(void) {
+      return LSS_NAME(_getegid32)();
+    }
+  #else
+    LSS_INLINE _syscall0(gid_t,   getegid)
+  #endif
+  #if defined(__NR_geteuid32)
+    #define __NR__geteuid32 __NR_geteuid32
+    LSS_INLINE _syscall0(uid_t,   _geteuid32)
+    LSS_INLINE uid_t LSS_NAME(geteuid)(void) {
+      return LSS_NAME(_geteuid32)();
+    }
+  #else
+    LSS_INLINE _syscall0(uid_t,   geteuid)
+  #endif
   LSS_INLINE _syscall2(int,     getitimer,       int,        w,
                        struct kernel_itimerval*, c)
   #if defined(__NR_getpgrp)

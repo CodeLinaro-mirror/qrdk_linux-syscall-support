@@ -41,6 +41,7 @@ LDFLAGS += -static
 
 TESTS = \
 	fallocate \
+	geteuid \
 	getitimer \
 	getrandom \
 	lstat \
