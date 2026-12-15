@@ -126,13 +126,3 @@ the tests locally.
 
 There is some limited cross-compile coverage available if you run `make cross`.
 It only compiles things (does not execute at all).
-
-### Rolling into Chromium
-
-If you commit a change to LSS, please also commit a Chromium change to update
-`lss_revision` in
-[Chromium's DEPS](https://chromium.googlesource.com/chromium/src/+/HEAD/DEPS)
-file.
-
-This ensures that the LSS change gets tested, so that people who commit later
-LSS changes don't run into problems with updating `lss_revision`.
